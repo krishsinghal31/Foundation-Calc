@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IS 10262 Concrete Mix Design Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">CE</div>
+        <span>Civil Suite</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="concrete.html" class="nav-link active">Concrete Mix</a>
+        <a href="geotech.html" class="nav-link">Geotechnical</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace-grid">
+      <!-- Inputs Column -->
+      <div class="form-card">
+        <div class="form-title-group">
+          <h1>Concrete Mix Design</h1>
+          <p>Proportions batch ingredients per IS 10262:2019 guidelines using absolute volume method.</p>
+        </div>
+
+        <form id="mix-design-form">
+          <!-- Step 1 & 2: Specifications -->
+          <div class="section-divider">1. Mix Specifications</div>
+          <div class="input-grid">
+            <div class="form-group">
+              <label for="concrete-grade">Concrete Grade (f<sub>ck</sub>)</label>
+              <select id="concrete-grade" required>
+                <option value="M10">M10</option>
+                <option value="M15">M15</option>
+                <option value="M20">M20</option>
+                <option value="M25" selected>M25</option>
+                <option value="M30">M30</option>
+                <option value="M35">M35</option>
+                <option value="M40">M40</option>
+                <option value="M45">M45</option>
+                <option value="M50">M50</option>
+                <option value="M55">M55</option>
+                <option value="M60">M60</option>
+                <option value="M65">M65</option>
+                <option value="M70">M70</option>
+                <option value="M75">M75</option>
+                <option value="M80">M80</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="concrete-type">Concrete Type</label>
+              <select id="concrete-type" required>
+                <option value="RCC" selected>Reinforced (RCC)</option>
+                <option value="PCC">Plain (PCC)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="exposure-condition">Exposure Condition</label>
+              <select id="exposure-condition" required>
+                <option value="Mild">Mild</option>
+                <option value="Moderate" selected>Moderate</option>
+                <option value="Severe">Severe</option>
+                <option value="Very Severe">Very Severe</option>
+                <option value="Extreme">Extreme</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="target-slump">Target Slump (mm)</label>
+              <input type="number" id="target-slump" value="75" min="25" max="200" step="25" required>
+            </div>
+            <div class="form-group checkbox-group full-width">
+              <input type="checkbox" id="pumpable">
+              <label for="pumpable">Pumpable Concrete (reduces Coarse Aggregate by 10% for workability)</label>
+            </div>
+          </div>
+
+          <!-- Step 3, 4, 5: Materials -->
+          <div class="section-divider">2. Material Properties</div>
+          <div class="input-grid">
+            <div class="form-group">
+              <label for="cement-grade">Cement Grade / Strength Curve</label>
+              <select id="cement-grade" required>
+                <option value="Curve1">Curve 1 (OPC 33)</option>
+                <option value="Curve2" selected>Curve 2 (OPC 43 / PPC / PSC)</option>
+                <option value="Curve3">Curve 3 (OPC 53)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="max-aggregate-size">Nominal Max Aggregate Size</label>
+              <select id="max-aggregate-size" required>
+                <option value="10">10 mm</option>
+                <option value="20" selected>20 mm</option>
+                <option value="40">40 mm</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="aggregate-shape">Aggregate Shape</label>
+              <select id="aggregate-shape" required>
+                <option value="Angular" selected>Angular (no reduction)</option>
+                <option value="SubAngular">Sub-Angular (reduces 10 kg water)</option>
+                <option value="GravelCrushed">Gravel + Crushed (reduces 15 kg water)</option>
+                <option value="Rounded">Rounded Gravel (reduces 20 kg water)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sand-zone">Fine Aggregate (Sand) Grading Zone</label>
+              <select id="sand-zone" required>
+                <option value="I">Zone I (Coarse)</option>
+                <option value="II" selected>Zone II (Medium-Coarse)</option>
+                <option value="III">Zone III (Medium-Fine)</option>
+                <option value="IV">Zone IV (Fine)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-divider">3. Specific Gravities</div>
+          <div class="input-grid triple">
+            <div class="form-group">
+              <label for="sg-cement">SG Cement</label>
+              <input type="number" id="sg-cement" value="3.15" min="2.0" max="4.0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="sg-fa">SG Fine Agg.</label>
+              <input type="number" id="sg-fa" value="2.65" min="2.0" max="4.0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="sg-ca">SG Coarse Agg.</label>
+              <input type="number" id="sg-ca" value="2.74" min="2.0" max="4.0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="admixture-percent">Admixture Dosage (% of Cement)</label>
+              <input type="number" id="admixture-percent" value="1.0" min="0" max="5.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="sg-admixture">SG Admixture</label>
+              <input type="number" id="sg-admixture" value="1.20" min="1.0" max="2.0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="admixture-water-reduction">Water Reduction (%)</label>
+              <input type="number" id="admixture-water-reduction" value="20" min="0" max="40" step="1" required>
+            </div>
+          </div>
+
+          <!-- Step 8: Moisture Adjustments -->
+          <div class="section-divider">4. Moisture Corrections</div>
+          <div class="input-grid">
+            <div class="form-group">
+              <label for="fa-moisture">FA Total Moisture Content (%)</label>
+              <input type="number" id="fa-moisture" value="2.0" min="0" max="10.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="fa-absorption">FA Water Absorption (%)</label>
+              <input type="number" id="fa-absorption" value="1.0" min="0" max="5.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="ca-moisture">CA Total Moisture Content (%)</label>
+              <input type="number" id="ca-moisture" value="0.5" min="0" max="10.0" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="ca-absorption">CA Water Absorption (%)</label>
+              <input type="number" id="ca-absorption" value="1.0" min="0" max="5.0" step="0.1" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Calculate Mix Proportions</button>
+        </form>
+      </div>
+
+      <!-- Outputs Column -->
+      <div class="output-card">
+        <!-- Default State: Uncalculated -->
+        <div id="output-placeholder" class="placeholder-output">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <p>Fill out the design criteria on the left and click "Calculate Mix Proportions" to view detailed batch quantities and ratio outputs.</p>
+        </div>
+
+        <!-- Calculated State -->
+        <div id="output-results" class="results-panel" style="display: none;">
+          <div class="results-header">
+            <h2>Calculated Mix Design</h2>
+            <div id="durability-badge" class="badge">Checking...</div>
+          </div>
+
+          <!-- Highlight metrics -->
+          <div class="highlight-grid">
+            <div class="highlight-card accented">
+              <div class="label">Target Mean Strength</div>
+              <div id="out-target-strength" class="value">--</div>
+            </div>
+            <div class="highlight-card">
+              <div class="label">Adopted W/C Ratio</div>
+              <div id="out-wc-ratio" class="value">--</div>
+            </div>
+          </div>
+
+          <!-- Ratio Display -->
+          <div class="ratio-display">
+            <div class="title">Mix Proportion Ratio (by Weight)</div>
+            <div id="out-mix-ratio" class="ratio-value">1 : -- : --</div>
+          </div>
+
+          <!-- Detailed quantities table -->
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem; font-weight: 700;">Ingredient Batch Quantities (per 1 m³)</h3>
+          <div class="data-table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Design (SSD) [kg]</th>
+                  <th>Corr. Water [kg]</th>
+                  <th>Final Batch [kg]</th>
+                </tr>
+              </thead>
+              <tbody id="quantities-table-body">
+                <!-- Javascript will populate rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Trial Mix module -->
+          <div class="collapsible-card" id="trial-mix-card">
+            <div class="collapsible-header" id="trial-mix-header">
+              <span>Trial Mix Compressive Strength Verification</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="collapsible-body">
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                Compare laboratory compression test results (at 7 days or 28 days) against the calculated target mean strength to verify the adequacy of the design.
+              </p>
+              <div class="input-grid">
+                <div class="form-group">
+                  <label for="trial-7day">7-Day Test Strength (MPa)</label>
+                  <input type="number" id="trial-7day" placeholder="e.g. 22" min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label for="trial-28day">28-Day Test Strength (MPa)</label>
+                  <input type="number" id="trial-28day" placeholder="e.g. 32" min="0" max="100" step="0.1">
+                </div>
+              </div>
+              <button type="button" class="btn-submit" id="btn-verify-trial" style="margin-top: 1rem; padding: 0.75rem;">Verify Trial Strengths</button>
+              
+              <div id="trial-feedback" style="margin-top: 1.25rem; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; display: none;">
+                <!-- Result feedback message -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Civil Engineering Design Suite. Built for engineering precision and field usability.</p>
+    <p>Disclaimer: Calculations are based on mathematical representations of IS 10262 and standard soil mechanics theories. Always perform trial batches and site tests before field execution.</p>
+  </footer>
+
+  <script src="concrete.js"></script>
+</body>
+</html>
